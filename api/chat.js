@@ -8,8 +8,11 @@ import path from "node:path";
 import Anthropic from "@anthropic-ai/sdk";
 
 // ===== Settings (change these in one place) =====
-const MODEL = "claude-haiku-5-5";
-const MAX_OUTPUT_TOKENS = 1024;    // safety ceiling; includes the model's thinking
+// MODEL is what the live site uses. Exported (with EFFORT and MAX_OUTPUT_TOKENS) only so
+// the eval runner can default to it and print the settings in its results file.
+export const MODEL = "claude-haiku-5-5";
+export const EFFORT = "low";              // how much the model thinks before answering
+export const MAX_OUTPUT_TOKENS = 1024;    // safety ceiling; includes the model's thinking
 const MAX_QUESTION_CHARS = 500;    // longest question a visitor can send
 const MAX_HISTORY_MESSAGES = 6;    // past messages (3 exchanges) sent with each question
 const MAX_ANSWER_CHARS = 4000;     // longest past AI answer we accept back from the browser
@@ -68,6 +71,64 @@ function validateMessages(messages) {
   return null;
 }
 
+// Load the two texts Claude gets on every request: your rules and the AI Details.
+// Exported so the eval runner can fingerprint exactly what was sent.
+export function loadChatContext() {
+  const systemPrompt = readProjectFile("api/_lib/system-prompt.md").trim();
+  if (!systemPrompt) {
+    // Never answer without the rules in the system prompt
+    throw new Error("api/_lib/system-prompt.md is empty");
+  }
+  return { systemPrompt, aiDetails: loadAiDetails() };
+}
+
+// Ask Claude and return { reply, model, stopReason, usage }.
+// The live site always uses MODEL: the handler below never passes a model, and
+// nothing a visitor sends can change it. Only the eval runner passes a different one.
+export async function askClaude(messages, model = MODEL) {
+  if (!process.env.ANTHROPIC_API_KEY) {
+    throw new Error("ANTHROPIC_API_KEY is not set");
+  }
+  const { systemPrompt, aiDetails } = loadChatContext();
+  const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
+
+  const response = await client.messages.create({
+    model,
+    max_tokens: MAX_OUTPUT_TOKENS,
+    output_config: { effort: EFFORT },
+    // The system prompt and resume are the same on every request, so they are
+    // cached: repeat requests within ~5 minutes read them at a big discount.
+    system: [
+      { type: "text", text: systemPrompt },
+      {
+        type: "text",
+        text: `<resume>\n${aiDetails}\n</resume>`,
+        cache_control: { type: "ephemeral" },
+      },
+    ],
+    // Copy only role + content, so nothing extra from the browser reaches the API
+    messages: messages.map((m) => ({ role: m.role, content: m.content })),
+  });
+
+  const result = { model: response.model, stopReason: response.stop_reason, usage: response.usage };
+
+  if (response.stop_reason === "refusal") {
+    return { ...result, reply: DECLINED_REPLY };
+  }
+
+  // The answer is in "text" blocks; "thinking" blocks are skipped
+  const reply = response.content
+    .filter((block) => block.type === "text")
+    .map((block) => block.text)
+    .join("")
+    .trim();
+
+  if (!reply) {
+    throw new Error(`No answer text returned (stop_reason: ${response.stop_reason})`);
+  }
+  return { ...result, reply };
+}
+
 export default async function handler(req, res) {
   if (req.method !== "POST") {
     res.setHeader("Allow", "POST");
@@ -81,60 +142,16 @@ export default async function handler(req, res) {
   }
 
   try {
-    if (!process.env.ANTHROPIC_API_KEY) {
-      throw new Error("ANTHROPIC_API_KEY is not set");
-    }
-
-    const systemPrompt = readProjectFile("api/_lib/system-prompt.md").trim();
-    if (!systemPrompt) {
-      // Never answer without the rules in the system prompt
-      throw new Error("api/_lib/system-prompt.md is empty");
-    }
-    const aiDetails = loadAiDetails();
-
-    const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
-
-    const response = await client.messages.create({
-      model: MODEL,
-      max_tokens: MAX_OUTPUT_TOKENS,
-      output_config: { effort: "low" },
-      // The system prompt and resume are the same on every request, so they are
-      // cached: repeat requests within ~5 minutes read them at a big discount.
-      system: [
-        { type: "text", text: systemPrompt },
-        {
-          type: "text",
-          text: `<resume>\n${aiDetails}\n</resume>`,
-          cache_control: { type: "ephemeral" },
-        },
-      ],
-      // Copy only role + content, so nothing extra from the browser reaches the API
-      messages: messages.map((m) => ({ role: m.role, content: m.content })),
-    });
+    const { reply, stopReason, usage } = await askClaude(messages); // no model passed = MODEL
 
     // Token counts only (no message text) so you can check cost and caching in the logs
     console.log("chat usage", {
-      stop_reason: response.stop_reason,
-      input_tokens: response.usage.input_tokens,
-      cache_read_input_tokens: response.usage.cache_read_input_tokens,
-      cache_creation_input_tokens: response.usage.cache_creation_input_tokens,
-      output_tokens: response.usage.output_tokens,
+      stop_reason: stopReason,
+      input_tokens: usage.input_tokens,
+      cache_read_input_tokens: usage.cache_read_input_tokens,
+      cache_creation_input_tokens: usage.cache_creation_input_tokens,
+      output_tokens: usage.output_tokens,
     });
-
-    if (response.stop_reason === "refusal") {
-      return res.status(200).json({ reply: DECLINED_REPLY });
-    }
-
-    // The answer is in "text" blocks; "thinking" blocks are skipped
-    const reply = response.content
-      .filter((block) => block.type === "text")
-      .map((block) => block.text)
-      .join("")
-      .trim();
-
-    if (!reply) {
-      throw new Error(`No answer text returned (stop_reason: ${response.stop_reason})`);
-    }
 
     return res.status(200).json({ reply });
   } catch (err) {
