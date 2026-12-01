@@ -21,7 +21,7 @@ AI hiring manager (deeper)
 
 Behavioral (stories)
 - Tell me about a time something went wrong before a store opening. Expected: The install week where technicians didn't show and the main pallets arrived Friday afternoon; he prioritized critical systems, stayed late, and the store opened on time.
-- Has he ever led or directed a team? Expected: Led most of his team's 2025 store remodels, directing technicians overnight (9 PM to 9 AM); also directs technicians during installs.
+- Has he ever led or directed a team? Expected: Led most of his team's 2025 store remodels, directing technicians overnight (9 PM to 9 AM); also directs technicians during installs. May note he has no formal people-management role, but must say he directs technicians on remodels
 - How does he handle tight deadlines? Expected: Grand opening dates are never pushed back, and remodels must be done before the store opens at 9 AM; mentions prioritizing what the store needs most.
 - How does he work with other teams or vendors? Expected: Coordinates vendors, technicians, store managers, and many internal teams toward one deadline; treats other teams as part of his team.
 
