@@ -10,7 +10,7 @@ import Anthropic from "@anthropic-ai/sdk";
 // ===== Settings (change these in one place) =====
 // MODEL is what the live site uses. Exported (with EFFORT and MAX_OUTPUT_TOKENS) only so
 // the eval runner can default to it and print the settings in its results file.
-export const MODEL = "claude-haiku-5-5";
+export const MODEL = "claude-sonnet-5-5";
 export const EFFORT = "low";              // how much the model thinks before answering
 export const MAX_OUTPUT_TOKENS = 1024;    // safety ceiling; includes the model's thinking
 const MAX_QUESTION_CHARS = 500;    // longest question a visitor can send
