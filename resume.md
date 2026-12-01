@@ -353,7 +353,7 @@ Nathan is building on his existing experience in these areas through his AI proj
 - **Infrastructure for software:** He is adding cloud and software infrastructure to his hands-on retail infrastructure experience, including client-server architecture, cloud hosting, environment variables and secrets management, and development, preview, and production environments.
 - **Collaborating on application builds:** He is learning how software teams work together, including Git and GitHub, branches, pull requests, code review, automated testing, and Agile practices like sprints and standups. He relates it to the cross-team coordination he already does with vendors, technicians, and other IT teams to open each store.
 - **Web basics:** HTML, CSS, and JavaScript, through building his resume site.
-- **Prompt engineering and agentic AI:** writing structured prompts and system prompts, giving AI agents standing rules, and concepts including tool calling, grounding, retrieval-augmented generation (RAG), and evaluation testing.
+- **Prompt engineering and agentic AI:** writing structured prompts and system prompts, giving AI agents standing rules, and concepts including tool calling, grounding, retrieval-augmented generation (RAG), and evaluation testing. Keeps answers accurate by storing every fact in one source-of-truth file, setting rules in the system prompt, and testing with 23 questions that have expected answers, including edge cases.
 #### Location and availability
 Nathan is based in the Dallas–Fort Worth area of Texas. He currently works a hybrid schedule and is comfortable with on-site work in the DFW area. For questions about relocation, availability, or compensation, please contact Nathan directly through LinkedIn.
  
