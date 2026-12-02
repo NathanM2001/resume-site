@@ -59,9 +59,10 @@ Coppell, TX | May 2023 – April 2024
 - **Enterprise IT Support:** Resolved tier-2 technical tickets in ServiceNow and wrote troubleshooting documentation to speed up knowledge sharing across helpdesk teams.
 ### Projects
  
-#### AI Resume Assistant | In Progress
-- Building a personal resume website with an AI chat assistant that answers visitor questions using only my resume, with guardrails against off-topic and made-up answers.
-- Directing development with Claude Code as product owner and reviewer; running all Git work myself; designed a client-server architecture that keeps API keys on the server; wrote 23 test questions before building.
+#### AI Resume Assistant | Live
+- Built and launched a personal resume website with an AI chat assistant that answers visitor questions using only my resume, with guardrails against off-topic, salary, and made-up answers.
+- Directed development with Claude Code as product owner and reviewer, ran all Git work myself, and kept the API key and system prompt on the server so they never reach the browser.
+- Tested it with a 23-question automated eval and used the results to compare Claude Haiku and Sonnet, choosing the model based on quality and cost.
 ### Education
 Abilene Christian University | Bachelor's degree, Management Information Systems | May 2023
  
@@ -153,8 +154,8 @@ Nathan's Management Information Systems degree combined business and technology,
  
 ### Projects
  
-#### AI Resume Assistant (In Progress)
-This website is Nathan's first agentic AI project. It is an interactive resume with an AI chat assistant that visitors can ask about his background, skills, and projects. He started building it in November 2026 to gain hands-on experience with the software development lifecycle, infrastructure, prompt engineering, and agentic AI.
+#### AI Resume Assistant
+An interactive resume website with an AI chat assistant that answers recruiter questions using only this resume. The site and AI chat are live at nathan-mckenzie.vercel.app, running on Claude Sonnet 5.5.
  
 ##### How it works
 When a visitor asks a question, the website sends it to a small server function. The server function adds Nathan's resume file and a set of rules (the system prompt), then sends everything to the Claude API. Claude writes the answer, and the server sends back only the answer text. The API key is stored securely on the server and is never visible to visitors.
@@ -198,9 +199,12 @@ Before writing the content, Nathan wrote 23 test questions the assistant must ha
 - Built the site so all content loads from one source-of-truth file, then led a nine-step redesign with accessibility built in (contrast, keyboard, screen reader, reduced motion)
 - Deployed the site to Vercel with automatic deployment on every push to main, and tested it on a real iPhone
 - Built the AI chat on a feature branch: a serverless function calls the Claude API, the API key stays in server environment variables, and the server validates every request
-- Chose Claude Haiku 5.5 through eval-driven model selection and verified prompt caching in the usage logs
-- Automated the 23-question eval so it runs through the real server for under a cent; the first run scored 18 of 23, and the failures were fixed by improving the prompt and resume, then rerun
-- Next: finish testing, merge through a pull request to go live, then write the README and record a demo
+- Automated the 23-question eval so it runs through the real server; ran it nine times while improving the prompt and resume
+- Added a model option to the eval runner and compared Claude Haiku 5.5 and Sonnet 5.5 on identical inputs; chose Sonnet 5.5 (20 pass, 3 partial, 0 fail) despite higher cost because it followed the rules more reliably
+- Found a misplaced prompt rule while reviewing his own pull request, fixed it, and reran the evals
+- Tested the chat on a Vercel preview deployment (security check, guardrails, follow-up questions, iPhone) before merging
+- Merged the AI chat through his first pull request, taking it live
+- Next: write the README and record a short demo
 ##### Next steps
 Build the website, deploy it to Vercel, add the AI chat on a separate branch using a pull request, test it against the 23 questions, and write the README.
  
