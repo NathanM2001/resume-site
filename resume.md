@@ -83,7 +83,7 @@ Abilene Christian University | Bachelor's degree, Management Information Systems
 ## AI Details
  
 ### Overview
-Nathan McKenzie is a New Store Systems Specialist at Michaels, working at the corporate office in Irving, Texas since May 2024. Since joining Michaels, he has been part of the team that supported the technology setup for 110 new stores. He coordinates the technology for new store openings and live store remodels, from building the Bill of Materials and managing equipment timelines so that equipment arrives on time and doesn't delay install weeks, to guiding field technicians through installs, troubleshooting equipment and software, testing every system, and supporting grand openings.
+Nathan McKenzie is a New Store Systems Specialist at Michaels, working at the corporate office in Irving, Texas since May 2024.  Nathan has 2+ years of professional retail IT experience at Michaels (since May 2024), plus a one-year IT internship at The Container Store (May 2023 - April 2024). Since joining Michaels, he has been part of the team that supported the technology setup for 110 new stores. He coordinates the technology for new store openings and live store remodels, from building the Bill of Materials and managing equipment timelines so that equipment arrives on time and doesn't delay install weeks, to guiding field technicians through installs, troubleshooting equipment and software, testing every system, and supporting grand openings.
  
 He works on hard deadlines. Grand opening dates have never been pushed back, and remodel work happens overnight from 9 PM to 9 AM, with every system that was taken offline reinstalled and tested before the store opens. He coordinates vendors, freight carriers, the warehouse, field technicians, IT service providers, and store managers to make that happen.
  
@@ -179,8 +179,8 @@ Nathan sees AI coding agents the way many engineering teams now do: they speed u
 - **AI developer:** Claude Code
 - **Version control:** Git and GitHub
 - **Website:** HTML, CSS, and JavaScript
-- **Hosting:** Vercel (planned), which redeploys the site automatically each time new code is pushed to GitHub
-- **AI model:** Claude, through the Claude API (planned)
+- **Hosting:** Vercel, which redeploys the site automatically each time new code is pushed to GitHub
+- **AI model:** Claude, through the Claude API
 ##### Design decisions
 - **One source of truth:** the resume file feeds both the website and the AI assistant, so information only needs to be updated in one place.
 - **Secrets stay on the server:** the API key is stored in an environment variable, never in the code or on GitHub. A .gitignore file was set up before any code was written so secret files can't be saved by accident.
@@ -193,7 +193,14 @@ Before writing the content, Nathan wrote 23 test questions the assistant must ha
 ##### Progress so far
 - Set up the development environment: VS Code, Git, Node.js, and Claude Code
 - Created the GitHub repository, made the first commits, and published it
-- Wrote the project requirements, the test questions, and this resume file
+- Wrote the project requirements, the system prompt, the test questions, and this resume file
+- Directed development with Claude Code as product owner and reviewer, reviewing every change and running all Git commands himself
+- Built the site so all content loads from one source-of-truth file, then led a nine-step redesign with accessibility built in (contrast, keyboard, screen reader, reduced motion)
+- Deployed the site to Vercel with automatic deployment on every push to main, and tested it on a real iPhone
+- Built the AI chat on a feature branch: a serverless function calls the Claude API, the API key stays in server environment variables, and the server validates every request
+- Chose Claude Haiku 5.5 through eval-driven model selection and verified prompt caching in the usage logs
+- Automated the 23-question eval so it runs through the real server for under a cent; the first run scored 18 of 23, and the failures were fixed by improving the prompt and resume, then rerun
+- Next: finish testing, merge through a pull request to go live, then write the README and record a demo
 ##### Next steps
 Build the website, deploy it to Vercel, add the AI chat on a separate branch using a pull request, test it against the 23 questions, and write the README.
  
@@ -346,7 +353,7 @@ Nathan is building on his existing experience in these areas through his AI proj
 - **Infrastructure for software:** He is adding cloud and software infrastructure to his hands-on retail infrastructure experience, including client-server architecture, cloud hosting, environment variables and secrets management, and development, preview, and production environments.
 - **Collaborating on application builds:** He is learning how software teams work together, including Git and GitHub, branches, pull requests, code review, automated testing, and Agile practices like sprints and standups. He relates it to the cross-team coordination he already does with vendors, technicians, and other IT teams to open each store.
 - **Web basics:** HTML, CSS, and JavaScript, through building his resume site.
-- **Prompt engineering and agentic AI:** writing structured prompts and system prompts, giving AI agents standing rules, and concepts including tool calling, grounding, retrieval-augmented generation (RAG), and evaluation testing.
+- **Prompt engineering and agentic AI:** writing structured prompts and system prompts, giving AI agents standing rules, and concepts including tool calling, grounding, retrieval-augmented generation (RAG), and evaluation testing. Keeps answers accurate by storing every fact in one source-of-truth file, setting rules in the system prompt, and testing with 23 questions that have expected answers, including edge cases.
 #### Location and availability
 Nathan is based in the Dallas–Fort Worth area of Texas. He currently works a hybrid schedule and is comfortable with on-site work in the DFW area. For questions about relocation, availability, or compensation, please contact Nathan directly through LinkedIn.
  
