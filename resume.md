@@ -6,7 +6,7 @@
 <!-- WEBSITE-SUMMARY-START -->
 
 # Nathan McKenzie
-New Store Systems Specialist | Retail Technology Deployment & Agentic AI
+New Store Systems Specialist | Retail Technology & Agentic AI
 Keller, TX | linkedin.com/in/nathan-mckenzie1 | github.com/NathanM2001
 
 ### Hero
